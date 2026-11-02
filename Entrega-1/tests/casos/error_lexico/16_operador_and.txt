@@ -1,0 +1,7 @@
+merm && no existe
+program P;
+var A, B, C: int;
+main {
+    C = A && B;
+}
+end

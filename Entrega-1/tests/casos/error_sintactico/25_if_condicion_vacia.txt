@@ -1,0 +1,7 @@
+merm If con condicion vacia
+program P;
+var A, B, C: int;
+main {
+    if () A = 1; ;
+}
+end

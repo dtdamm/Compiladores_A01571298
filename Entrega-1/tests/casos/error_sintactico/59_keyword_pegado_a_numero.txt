@@ -1,0 +1,5 @@
+merm int1 se lee como INT + CTE_INT
+program P;
+var A: int1;
+main { }
+end

@@ -1,0 +1,4 @@
+merm pRogram: el lexer toma p como palabra minuscula no reservada
+pRogram P;
+main { }
+end

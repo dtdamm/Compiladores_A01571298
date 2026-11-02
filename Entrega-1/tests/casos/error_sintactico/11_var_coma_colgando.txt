@@ -1,0 +1,5 @@
+merm Lista de IDs con coma colgando
+program P;
+var A, B,: int;
+main { }
+end

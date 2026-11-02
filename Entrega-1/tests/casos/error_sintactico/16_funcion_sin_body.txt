@@ -1,0 +1,5 @@
+merm Dentro de los [ ] de la funcion el Body { } es obligatorio
+program P;
+void F() [ ];
+main { }
+end

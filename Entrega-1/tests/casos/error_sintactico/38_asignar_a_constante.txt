@@ -1,0 +1,7 @@
+merm Lado izquierdo debe ser ID
+program P;
+var A, B, C: int;
+main {
+    5 = A;
+}
+end

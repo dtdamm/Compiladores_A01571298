@@ -1,0 +1,5 @@
+merm ID en minusculas: contador no es palabra reservada
+program P;
+var contador: int;
+main { }
+end

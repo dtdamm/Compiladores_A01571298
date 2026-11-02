@@ -1,0 +1,7 @@
+merm Print sin parentesis
+program P;
+var A, B, C: int;
+main {
+    print A;
+}
+end

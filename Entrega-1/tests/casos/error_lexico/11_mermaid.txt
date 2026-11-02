@@ -1,0 +1,5 @@
+merm mermaid no es comentario (falla el word boundary) ni palabra reservada
+program P;
+mermaid esto no es comentario
+main { }
+end

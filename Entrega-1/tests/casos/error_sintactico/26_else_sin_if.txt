@@ -1,0 +1,7 @@
+merm Else huerfano
+program P;
+var A, B, C: int;
+main {
+    else A = 1; ;
+}
+end

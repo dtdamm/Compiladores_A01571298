@@ -1,0 +1,6 @@
+merm String sin comilla de cierre
+program P;
+main {
+    print("hola);
+}
+end

@@ -1,0 +1,7 @@
+merm --B no es valido (pero A - -1 si)
+program P;
+var A, B, C: int;
+main {
+    A = --B;
+}
+end
