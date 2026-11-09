@@ -1,0 +1,7 @@
+merm % no es operador del lenguaje
+program P;
+var A: int;
+main {
+    A = 5 % 2;
+}
+end

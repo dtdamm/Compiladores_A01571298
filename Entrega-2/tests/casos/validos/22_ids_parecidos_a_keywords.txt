@@ -1,0 +1,9 @@
+merm IDs con mayuscula que se parecen a palabras reservadas
+program Program;
+var Var, Int, Main, X9y8Z: int;
+    End: float;
+main {
+    Var = Int + X9y8Z;
+    End = Main;
+}
+end

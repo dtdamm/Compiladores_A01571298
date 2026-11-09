@@ -1,0 +1,6 @@
+merm Solo se permite un var por scope
+program P;
+var A: int;
+var B: float;
+main { }
+end

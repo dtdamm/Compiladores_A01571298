@@ -1,0 +1,4 @@
+merm Falta ; despues del nombre del programa
+program P
+main { }
+end

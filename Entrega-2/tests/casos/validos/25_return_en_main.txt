@@ -1,0 +1,6 @@
+merm Quirk: return en main es sintacticamente valido
+program P;
+main {
+    return 0;
+}
+end

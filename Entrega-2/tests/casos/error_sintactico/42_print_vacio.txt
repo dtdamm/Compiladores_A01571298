@@ -1,0 +1,7 @@
+merm Print requiere al menos un argumento
+program P;
+var A, B, C: int;
+main {
+    print();
+}
+end

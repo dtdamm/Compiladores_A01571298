@@ -1,0 +1,12 @@
+merm While dentro de if dentro de while
+program P;
+var A, B: int;
+main {
+    while (A < 10) do [
+        if (A > 5) [
+            while (B > 0) do B = B - 1; ;
+        ] else B = A; ;
+        A = A + 1;
+    ];
+}
+end

@@ -1,0 +1,4 @@
+merm Falta la palabra program
+P;
+main { }
+end

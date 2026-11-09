@@ -1,0 +1,43 @@
+merm Programa realista: fibonacci iterativo con todo el lenguaje
+program Fibo;
+var N, I, Res: int;
+    Prom: float;
+
+merm calcula fibonacci iterativo
+int Fib(K: int) [
+    var A, B, T, J: int;
+    {
+        A = 0;
+        B = 1;
+        J = 0;
+        while (J < K) do [
+            T = A + B;
+            A = B;
+            B = T;
+            J = J + 1;
+        ];
+        return A;
+    }
+];
+
+void Imprime(V: int, P: float) [
+    {
+        if (V > 100) [
+            print("grande:", V);
+        ] else [
+            print("chico:", V, "prom", P);
+        ];
+    }
+];
+
+main {
+    read(N);
+    I = 0;
+    while (I < N) do [
+        Res = Fib(I);
+        Prom = Res / (I + 1.0);
+        Imprime(Res, Prom);
+        I = I + 1;
+    ];
+}
+end

@@ -1,0 +1,3 @@
+merm Falta end, truena al llegar a EOF
+program P;
+main { }

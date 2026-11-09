@@ -1,0 +1,7 @@
+merm Quirk: unario no aplica a llamadas
+program P;
+var A, B, C: int;
+main {
+    A = -F(B);
+}
+end

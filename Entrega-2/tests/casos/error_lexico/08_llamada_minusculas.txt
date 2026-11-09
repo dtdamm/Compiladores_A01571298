@@ -1,0 +1,6 @@
+merm Llamada a funcion con nombre en minusculas
+program P;
+main {
+    imprime(1);
+}
+end

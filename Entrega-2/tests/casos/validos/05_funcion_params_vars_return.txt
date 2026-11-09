@@ -1,0 +1,14 @@
+merm Funcion con params, vars locales y return
+program P;
+var R: int;
+int Suma(A: int, B: int) [
+    var C: int;
+    {
+        C = A + B;
+        return C;
+    }
+];
+main {
+    R = Suma(1, 2);
+}
+end

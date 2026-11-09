@@ -1,0 +1,5 @@
+merm Funciones usan [ ] por fuera, no { }
+program P;
+void F() { };
+main { }
+end

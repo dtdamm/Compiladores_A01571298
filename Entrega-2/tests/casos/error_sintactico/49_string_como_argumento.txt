@@ -1,0 +1,7 @@
+merm Los strings no son argumentos de funcion
+program P;
+var A, B, C: int;
+main {
+    F("hola");
+}
+end
