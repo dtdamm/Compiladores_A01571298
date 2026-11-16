@@ -1,0 +1,10 @@
+merm Constantes: ceros a la izquierda, floats con varios digitos
+program P;
+var A: int;
+    D: float;
+main {
+    A = 007;
+    A = 0;
+    D = 0.5 + 10.0 + 123.456;
+}
+end

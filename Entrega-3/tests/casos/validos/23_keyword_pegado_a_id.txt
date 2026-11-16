@@ -1,0 +1,7 @@
+merm Quirk del lexer: varA se lee como VAR + ID, doA como DO + ID
+program P;
+varA: int;
+main {
+    while (A > 0) doA = A - 1; ;
+}
+end

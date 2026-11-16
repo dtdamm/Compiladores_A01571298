@@ -1,0 +1,12 @@
+merm Unarios sobre ID y constantes
+program P;
+var A, B: int;
+main {
+    A = -5;
+    B = +A;
+    A = -A * -B;
+    B = A - -1;
+    A = 3 + -B;
+    B = -2.5;
+}
+end

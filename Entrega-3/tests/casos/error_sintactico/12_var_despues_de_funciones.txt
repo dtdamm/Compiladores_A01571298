@@ -1,0 +1,6 @@
+merm Las vars globales van antes de las funciones
+program P;
+void F() [ { } ];
+var A: int;
+main { }
+end

@@ -1,0 +1,11 @@
+merm Comentario antes de program
+program P; merm despues del encabezado
+var A: int; merm
+merm linea completa
+main {
+    merm dentro de main con simbolos raros @#$%&ñ "comillas
+    A = 1; merm al final de un statement
+    merm(esto tambien es comentario porque ( no es letra)
+}
+end
+merm al final del archivo

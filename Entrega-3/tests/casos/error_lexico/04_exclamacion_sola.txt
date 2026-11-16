@@ -1,0 +1,7 @@
+merm ! solo no es token, solo existe !=
+program P;
+var A, B: int;
+main {
+    A = !B;
+}
+end

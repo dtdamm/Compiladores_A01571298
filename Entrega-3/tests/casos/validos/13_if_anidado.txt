@@ -1,0 +1,8 @@
+merm Ifs anidados: el else se pega al if interno
+program P;
+var A, B, C: int;
+main {
+    if (A > 0) if (B > 0) C = 1; else C = 2; ; ;
+    if (A > 0) [ if (B > 0) C = 1; ; ] else C = 3; ;
+}
+end

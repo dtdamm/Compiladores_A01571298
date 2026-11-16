@@ -1,0 +1,7 @@
+merm No hay asignacion encadenada
+program P;
+var A, B, C: int;
+main {
+    A = B = 1;
+}
+end

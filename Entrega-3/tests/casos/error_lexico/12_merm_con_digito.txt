@@ -1,0 +1,5 @@
+merm merm2 tampoco es comentario, el 2 rompe el word boundary
+program P;
+merm2 comentario
+main { }
+end

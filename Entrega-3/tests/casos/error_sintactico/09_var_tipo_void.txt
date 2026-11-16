@@ -1,0 +1,5 @@
+merm void no es tipo de variable
+program P;
+var A: void;
+main { }
+end

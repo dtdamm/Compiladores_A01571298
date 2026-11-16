@@ -1,0 +1,7 @@
+merm Print con coma colgando
+program P;
+var A, B, C: int;
+main {
+    print(A,);
+}
+end

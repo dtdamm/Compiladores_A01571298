@@ -1,0 +1,11 @@
+merm Precedencia, parentesis anidados, mezcla de int y float
+program P;
+var A, B, C: int;
+    D: float;
+main {
+    A = 1 + 2 * 3 - 4 / 2;
+    B = (A + 1) * (A - 1);
+    C = ((A));
+    D = 3.14 * A / (B + 1.0) - (C * (A - (B / 2)));
+}
+end

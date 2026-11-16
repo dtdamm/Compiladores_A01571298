@@ -1,0 +1,5 @@
+merm Declaracion sin : tipo
+program P;
+var A;
+main { }
+end

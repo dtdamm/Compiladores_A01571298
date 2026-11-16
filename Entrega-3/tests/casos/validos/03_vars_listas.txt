@@ -1,0 +1,10 @@
+merm Un solo var con varias definiciones y listas con coma
+program Prueba1;
+var A, B, C: int;
+    X1, Y2: float;
+    Z: int;
+main {
+    A = 1;
+    X1 = 2.5;
+}
+end

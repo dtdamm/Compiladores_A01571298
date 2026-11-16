@@ -1,0 +1,7 @@
+merm Llamada como statement sin ;
+program P;
+var A, B, C: int;
+main {
+    F()
+}
+end

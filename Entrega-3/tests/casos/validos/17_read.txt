@@ -1,0 +1,8 @@
+merm Read de una variable
+program P;
+var A: int;
+main {
+    read(A);
+    print(A);
+}
+end

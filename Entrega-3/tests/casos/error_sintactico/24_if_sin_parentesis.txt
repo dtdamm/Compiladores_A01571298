@@ -1,0 +1,7 @@
+merm If sin parentesis
+program P;
+var A, B, C: int;
+main {
+    if A > 0 A = 1; ;
+}
+end

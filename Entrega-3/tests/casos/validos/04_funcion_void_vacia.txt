@@ -1,0 +1,7 @@
+merm Funcion void sin params, sin vars, body vacio
+program P;
+void F() [ { } ];
+main {
+    F();
+}
+end

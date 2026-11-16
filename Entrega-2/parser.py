@@ -160,7 +160,7 @@ def p_Read(p) :
     try:
         func_dir.lookup_variable(p[3])
     except SemanticError as e:
-        e.lineno = p.lineno(3)   # el ID está en la posición 3 de la regla
+        e.lineno = p.lineno(3) 
         raise
 
 def p_EXPRESION(p) :

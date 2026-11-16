@@ -1,0 +1,7 @@
+merm Quirk: unario solo aplica a ID o constante
+program P;
+var A, B, C: int;
+main {
+    A = -(B + 1);
+}
+end
