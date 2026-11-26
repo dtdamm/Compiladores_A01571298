@@ -1,0 +1,7 @@
+merm Quirk: if sin else = ; de la asignacion + ; del if
+program P;
+var A: int;
+main {
+    if (A > 0) A = 1; ;
+}
+end

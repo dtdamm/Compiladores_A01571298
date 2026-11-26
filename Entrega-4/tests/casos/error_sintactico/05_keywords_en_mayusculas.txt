@@ -1,0 +1,4 @@
+merm PROGRAM en mayusculas es un ID, no la palabra reservada
+PROGRAM P;
+main { }
+end

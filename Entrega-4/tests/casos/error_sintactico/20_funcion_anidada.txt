@@ -1,0 +1,8 @@
+merm No hay funciones dentro de funciones
+program P;
+void F() [
+    void G() [ { } ];
+    { }
+];
+main { }
+end

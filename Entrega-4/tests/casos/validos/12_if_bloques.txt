@@ -1,0 +1,13 @@
+merm If/else con bloques de corchetes, incluido bloque vacio
+program P;
+var A: int;
+main {
+    if (A != 0) [
+        A = A - 1;
+        print(A);
+    ] else [
+        A = 10;
+    ];
+    if (A < 5) [ ] ;
+}
+end

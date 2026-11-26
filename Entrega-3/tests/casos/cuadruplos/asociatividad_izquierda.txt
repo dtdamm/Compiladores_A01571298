@@ -1,0 +1,16 @@
+program Asociatividad;
+var A, B, C : int;
+    X, Y : float;
+main {
+    X = A - B - C;
+    Y = A / B * C;
+    merm cuad: ("GOTO", None, None, 1)
+    merm cuad: ("-", "A", "B", "t1")
+    merm cuad: ("-", "t1", "C", "t2")
+    merm cuad: ("=", "t2", None, "X")
+    merm cuad: ("/", "A", "B", "t3")
+    merm cuad: ("*", "t3", "C", "t4")
+    merm cuad: ("=", "t4", None, "Y")
+    merm cuad: ("END", None, None, None)
+}
+end

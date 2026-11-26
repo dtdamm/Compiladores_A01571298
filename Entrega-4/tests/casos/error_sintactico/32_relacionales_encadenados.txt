@@ -1,0 +1,7 @@
+merm Solo un relop por EXPRESION sin parentesis
+program P;
+var A, B, C: int;
+main {
+    C = A > B > C;
+}
+end

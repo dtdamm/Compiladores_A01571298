@@ -1,0 +1,7 @@
+merm Una expresion sola no es statement
+program P;
+var A, B, C: int;
+main {
+    A + 1;
+}
+end

@@ -1,15 +1,22 @@
 from parser import parse
 
 codigo = """
-program P;
-var A, B, C, D, E: int;
+program Error;
+var A, B: int;
+    F: float;
 main {
-    A = A + B * C - D * E;
+    A = 5;
+    F = A;
+    B = A / 2;
 }
 end
 """
 
-gen = parse(codigo)
-print(gen)
-print("PilaO:", gen.PilaO)
-print("POper:", gen.POper)
+try:
+    gen = parse(codigo)
+    print(gen)
+    print("PilaO:", gen.PilaO)
+    print("POper:", gen.POper)
+    print("PSaltos:", gen.PSaltos)
+except Exception as e:
+    print("Error:", e)

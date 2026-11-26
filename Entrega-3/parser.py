@@ -15,6 +15,11 @@ def generar_cuadruplo():
     gen.add_quad(op, izq, der, temp)
     gen.push_operand(temp, tipo_res)
 
+def checar_mulop():
+    """Si el tope de POper es * o /, sus dos operandos ya están listos: genera."""
+    if gen.top_operator() in ('*', '/'):
+        generar_cuadruplo()
+
 def p_Program(p) :
     '''Program  : PROGRAM ID SEMICOLON vars funcs MAIN Body END '''
 
@@ -124,20 +129,59 @@ def p_state(p):
 def p_ASSIGNATION(p) :
     '''ASSIGNATION : ID ASSIGN EXPRESION SEMICOLON'''
     try:
-        func_dir.lookup_variable(p[1])
+        var = func_dir.lookup_variable(p[1])          # S6: variable no declarada
+        res, tipo_res = gen.pop_operand()             # resultado de la expresión
+        get_result_type(var["type"], tipo_res, '=')   # int = float lanza error
     except SemanticError as e:
         e.lineno = p.lineno(1)
         raise
+    gen.add_quad('=', res, None, p[1])
 
 def p_CONDITION(p) :
-    '''CONDITION : IF LPAREN EXPRESION RPAREN statement else SEMICOLON'''
+    '''CONDITION : IF LPAREN EXPRESION RPAREN np_gotof statement else SEMICOLON'''
+    # Al terminar todo el if: el salto pendiente (el GOTOF si no hubo else,
+    # o el GOTO si hubo else)
+    pendiente = gen.pop_salto()
+    gen.fill_quad(pendiente, gen.next_quad())
+
+def p_np_gotof(p):
+    '''np_gotof :'''
+    # Corre justo después de ')': la condición ya se tradujo
+    cond, _ = gen.pop_operand()             # resultado de la condición (0 o distinto de 0)
+    indice = gen.add_quad('GOTOF', cond, None, None)   # destino vacío por ahora
+    gen.push_salto(indice)                  # se rellena cuando se sepa a dónde saltar
+
 
 def p_else(p) :
-    '''else : ELSE statement
+    '''else : ELSE np_else statement
             | empty'''
 
+
+def p_np_else(p):
+    '''np_else :'''
+    # Corre justo después de 'else'. Al terminar el cuerpo verdadero
+    # hay que saltarse el cuerpo falso:
+    goto = gen.add_quad('GOTO', None, None, None)   # destino vacío por ahora
+    # El GOTOF del if debe brincar al inicio del else (lo que sigue a este GOTO)
+    gotof = gen.pop_salto()
+    gen.fill_quad(gotof, gen.next_quad())
+    # Ahora el pendiente es el GOTO: se rellena al terminar el if
+    gen.push_salto(goto)
+
 def p_CYCLE(p) :
-    '''CYCLE : WHILE LPAREN EXPRESION RPAREN DO statement SEMICOLON'''
+    '''CYCLE : WHILE np_while LPAREN EXPRESION RPAREN np_gotof DO statement SEMICOLON'''
+    # Al terminar el cuerpo:
+    fin = gen.pop_salto()                   # el GOTOF de la condición
+    retorno = gen.pop_salto()               # dónde empieza la condición
+    gen.add_quad('GOTO', None, None, retorno)       # regresa a evaluar la condición
+    gen.fill_quad(fin, gen.next_quad())     # si es falsa, sale después del GOTO
+
+
+def p_np_while(p):
+    '''np_while :'''
+    # Corre justo después de 'while', antes de traducir la condición:
+    # guarda dónde empieza la condición para poder regresar ahí
+    gen.push_salto(gen.next_quad())
 
 def p_F_call(p) :
     '''F_call : ID LPAREN ope_expresion RPAREN'''
@@ -158,9 +202,22 @@ def p_more_ope_expresion(p) :
 def p_Print(p) :
     '''Print : PRINT LPAREN expr_o_str opc_expr_o_str RPAREN SEMICOLON'''
 
-def p_expr_o_str(p) :
-    '''expr_o_str : EXPRESION 
-                    | CTE_STRING'''
+def p_expr_o_str_expr(p) :
+    '''expr_o_str : EXPRESION'''
+    # Corre cada vez que termina una expresión dentro del print;
+    # su resultado está en el tope de PilaO
+    res, _ = gen.pop_operand()      # el tipo no importa: int y float se imprimen igual
+
+    # Un cuádruplo print por cada elemento, en orden
+    gen.add_quad('print', None, None, res)
+
+
+def p_expr_o_str_str(p) :
+    '''expr_o_str : CTE_STRING'''
+    # Un string no forma parte de ninguna expresión, así que no toca las pilas.
+    # p[1] es el texto sin comillas (el scanner se las quita);
+    # se le vuelven a poner para que en la tabla no parezca una variable
+    gen.add_quad('print', None, None, f'"{p[1]}"')
 
 def p_opc_expr_o_str(p) :
     '''opc_expr_o_str : COMMA expr_o_str opc_expr_o_str
@@ -174,9 +231,16 @@ def p_Read(p) :
         e.lineno = p.lineno(3) 
         raise
 
+    # Genera el cuádruplo: "lee un valor y guárdalo en la variable".
+    # No usa las pilas porque no hay expresión
+    gen.add_quad('read', None, None, p[3])
+
 
 def p_EXPRESION(p) :
     '''EXPRESION : EXP exp_final'''
+    # Corre cuando ya se leyeron las dos EXP; si hubo relop, genera la comparación
+    if gen.top_operator() in ('>', '<', '!='):
+        generar_cuadruplo()
 
 def p_exp_final(p) :
     '''exp_final : relop EXP
@@ -186,6 +250,7 @@ def p_relop(p) :
     '''relop : GT 
             | LT 
             | NE'''
+    gen.push_operator(p[1])
 
 def p_EXP(p) :
     '''EXP : TERMINO xtra_term'''
@@ -213,17 +278,41 @@ def p_xtra_factor(p) :
     '''xtra_factor : mulop FACTOR xtra_factor 
                     | empty'''
 
-def p_FACTOR(p) :
-    '''FACTOR : LPAREN EXPRESION RPAREN 
-                | plus_minus var_cte
-                | var_cte 
-                | F_call'''
-    if gen.top_operator() in ('*', '/'):
-        generar_cuadruplo()
+def p_np_fondo(p):
+    '''np_fondo :'''
+    # Marcador: corre justo después de '(' para aislar lo de adentro
+    gen.push_fondo_falso()
+
+def p_FACTOR_paren(p):
+    '''FACTOR : LPAREN np_fondo EXPRESION RPAREN'''
+    gen.pop_fondo_falso()   # primero quitar el piso
+    checar_mulop()          # para que el chequeo vea el operador de afuera
+
+def p_FACTOR_unario(p):
+    '''FACTOR : plus_minus var_cte'''
+    # var_cte ya metió su operando; p[1] es el signo
+    if p[1] == '-':
+        valor, tipo = gen.pop_operand()
+        if isinstance(valor, (int, float)):
+            gen.push_operand(-valor, tipo)          # constante: se niega directo
+        else:
+            temp = gen.new_temp()
+            gen.add_quad('*', -1, valor, temp)      # variable: -A = -1 * A
+            gen.push_operand(temp, tipo)
+    checar_mulop()
+
+def p_FACTOR_var(p):
+    '''FACTOR : var_cte'''
+    checar_mulop()
+
+def p_FACTOR_call(p):
+    '''FACTOR : F_call'''
+    checar_mulop()          
 
 def p_plus_minus(p) :
     '''plus_minus : PLUS 
             | MINUS'''
+    p[0] = p[1]     # pasa '+' o '-' a FACTOR
 
 def p_var_cte_id(p) :
     '''var_cte : ID'''
@@ -253,6 +342,11 @@ def p_CTE(p) :
 
 def p_Return(p) :
     '''Return : RETURN EXPRESION SEMICOLON'''
+    # La expresión ya se tradujo; su resultado está en el tope de PilaO
+    res, _ = gen.pop_operand()
+
+    # Por ahora solo marca qué valor se regresa.
+    gen.add_quad('return', None, None, res)
 
 def p_empty(p):
     '''empty :'''

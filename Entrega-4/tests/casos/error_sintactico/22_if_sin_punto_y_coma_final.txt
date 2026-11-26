@@ -1,0 +1,7 @@
+merm Quirk: el if requiere ; propio despues del statement
+program P;
+var A, B, C: int;
+main {
+    if (A > 0) A = 1;
+}
+end

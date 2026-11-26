@@ -1,0 +1,14 @@
+program Relacional;
+var A, B : int;
+    C, D : float;
+    X : float;
+main {
+    X = A + B > C * D;
+    merm cuad: ("GOTO", None, None, 1)
+    merm cuad: ("+", "A", "B", "t1")
+    merm cuad: ("*", "C", "D", "t2")
+    merm cuad: (">", "t1", "t2", "t3")
+    merm cuad: ("=", "t3", None, "X")
+    merm cuad: ("END", None, None, None)
+}
+end

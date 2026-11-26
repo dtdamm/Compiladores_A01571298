@@ -1,0 +1,7 @@
+merm Quirk: el while requiere ; propio despues del statement
+program P;
+var A, B, C: int;
+main {
+    while (A > 0) do A = A - 1;
+}
+end

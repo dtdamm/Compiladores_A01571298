@@ -1,0 +1,13 @@
+program Precedencia;
+var A, B, C, D : int;
+    X : float;
+main {
+    X = A + B * C - D;
+    merm cuad: ("GOTO", None, None, 1)
+    merm cuad: ("*", "B", "C", "t1")
+    merm cuad: ("+", "A", "t1", "t2")
+    merm cuad: ("-", "t2", "D", "t3")
+    merm cuad: ("=", "t3", None, "X")
+    merm cuad: ("END", None, None, None)
+}
+end

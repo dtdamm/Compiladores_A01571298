@@ -31,6 +31,7 @@ class QuadrupleGenerator:
         self.PilaO: List[Any] = []    # operandos: variables, constantes o temporales
         self.PTipos: List[str] = []   # tipos, en paralelo con PilaO
         self.quads: List[Quadruple] = []  # fila de cuádruplos; índice = número de cuádruplo
+        self.PSaltos: List[int] = []  # saltos pendientes de rellenar (índices de cuádruplos)
         self._temp_count: int = 0     # Avail
 
     # ---------- Operandos (PilaO + PTipos) ----------
@@ -114,3 +115,16 @@ class QuadrupleGenerator:
 
     def __str__(self) -> str:
         return self.format_quads()
+    
+        # ---------- Saltos ----------
+
+    def push_salto(self, indice: int) -> None:
+        """Guarda el índice de un cuádruplo cuyo destino falta rellenar (o un punto de regreso)."""
+        self.PSaltos.append(indice)
+
+    def pop_salto(self) -> int:
+        """Saca el último salto pendiente."""
+        if not self.PSaltos:
+            raise SemanticError("pop_salto: PSaltos vacía")
+        return self.PSaltos.pop()
+    

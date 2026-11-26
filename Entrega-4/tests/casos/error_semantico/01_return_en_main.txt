@@ -1,0 +1,6 @@
+merm return en main: sintacticamente valido, pero error semantico (no hay funcion a la cual regresar)
+program P;
+main {
+    return 0;
+}
+end

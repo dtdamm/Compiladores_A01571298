@@ -1,0 +1,7 @@
+merm El ; cierra el if y el else queda huerfano
+program P;
+var A, B, C: int;
+main {
+    if (A > 0) A = 1; ; else A = 2; ;
+}
+end

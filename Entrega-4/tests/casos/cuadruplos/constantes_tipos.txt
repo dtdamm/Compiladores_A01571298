@@ -1,0 +1,21 @@
+program Constantes;
+var A : int;
+    W, X, Y, Z : float;
+main {
+    W = 2 + 3;
+    X = 2 + 3.5;
+    Y = 7 / 2;
+    Z = A + 2 * 3.5;
+    merm cuad: ("GOTO", None, None, 1)
+    merm cuad: ("+", "2", "3", "t1")
+    merm cuad: ("=", "t1", None, "W")
+    merm cuad: ("+", "2", "3.5", "t2")
+    merm cuad: ("=", "t2", None, "X")
+    merm cuad: ("/", "7", "2", "t3")
+    merm cuad: ("=", "t3", None, "Y")
+    merm cuad: ("*", "2", "3.5", "t4")
+    merm cuad: ("+", "A", "t4", "t5")
+    merm cuad: ("=", "t5", None, "Z")
+    merm cuad: ("END", None, None, None)
+}
+end
