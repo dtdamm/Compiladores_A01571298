@@ -1,0 +1,4 @@
+merm Programa minimo: sin vars, sin funciones, main vacio
+program P;
+main { }
+end

@@ -1,0 +1,13 @@
+merm Llamadas como statement, en expresiones, anidadas y sin args
+program P;
+var A: int;
+int Doble(X: int) [ { return X * 2; } ];
+int Cero() [ { return 0; } ];
+int Max(X: int, Y: int) [ { return X; } ];
+main {
+    Doble(3);
+    Cero();
+    A = Doble(Doble(A)) + Cero();
+    A = Max(A + 1 * 2, (A - 3) * 2) * Doble(Max(1, 2));
+}
+end

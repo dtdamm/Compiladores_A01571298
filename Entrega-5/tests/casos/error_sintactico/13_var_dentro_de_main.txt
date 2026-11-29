@@ -1,0 +1,6 @@
+merm main no acepta declaracion de vars, solo Body
+program P;
+main {
+    var A: int;
+}
+end

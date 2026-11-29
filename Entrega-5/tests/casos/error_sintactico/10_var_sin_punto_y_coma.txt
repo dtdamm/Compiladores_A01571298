@@ -1,0 +1,5 @@
+merm Declaracion sin ; final
+program P;
+var A: int
+main { }
+end

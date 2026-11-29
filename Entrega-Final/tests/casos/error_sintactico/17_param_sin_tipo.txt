@@ -1,0 +1,5 @@
+merm Params sin : tipo
+program P;
+void F(A, B) [ { } ];
+main { }
+end

@@ -1,0 +1,18 @@
+program ErrorDobleDeclaracion;
+merm Error esperado (linea 9): Variable 'Cont' ya declarada en el scope 'Calcula'.
+var Cont : int;
+
+int Calcula(X : int) [
+  merm Cont local SI es valida (oculta a la global),
+  merm pero declararla dos veces en el mismo scope no
+  var Cont : int;
+      Cont : float;
+  {
+    return X;
+  }
+];
+
+main {
+  Cont = Calcula(3);
+}
+end

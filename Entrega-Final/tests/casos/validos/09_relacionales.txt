@@ -1,0 +1,10 @@
+merm Los tres relacionales, incluso en asignaciones y con parentesis
+program P;
+var A, B, C: int;
+main {
+    C = A > B;
+    C = A < B + 1;
+    C = A * 2 != B - 1;
+    C = (A > B) < (B > A);
+}
+end

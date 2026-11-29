@@ -1,0 +1,12 @@
+merm While con statement simple, con bloque y con bloque vacio
+program P;
+var A: int;
+main {
+    while (A > 0) do A = A - 1; ;
+    while (A < 10) do [
+        A = A + 1;
+        print(A);
+    ];
+    while (A > 0) do [ ];
+}
+end

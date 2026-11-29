@@ -1,0 +1,5 @@
+merm # no es comentario en este lenguaje
+program P;
+# comentario
+main { }
+end

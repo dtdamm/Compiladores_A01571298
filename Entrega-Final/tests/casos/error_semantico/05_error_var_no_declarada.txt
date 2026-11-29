@@ -1,0 +1,11 @@
+program ErrorVarNoDeclarada;
+merm Error esperado (linea 9): Variable 'Total' no declarada en el scope 'global' ni en el global.
+var A : int;
+
+main {
+  A = 5;
+  print(A);
+  merm Total nunca se declaro
+  Total = A + 1;
+}
+end

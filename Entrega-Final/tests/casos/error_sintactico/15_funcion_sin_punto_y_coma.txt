@@ -1,0 +1,5 @@
+merm Funcion sin ; despues del ]
+program P;
+void F() [ { } ]
+main { }
+end

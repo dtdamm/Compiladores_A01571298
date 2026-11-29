@@ -1,0 +1,56 @@
+merm entrada: 5
+merm salida: Factorial de:
+merm salida: 1) en main:
+merm salida: 120
+merm salida: 2) funcion ciclica:
+merm salida: 120
+merm salida: 3) funcion recursiva:
+merm salida: 120
+program Factorial;
+var N, I, R : int;
+
+merm ------------------------------------------------------------
+merm Version 2: factorial en una funcion ciclica
+merm ------------------------------------------------------------
+int FactCiclico(K : int) [
+  var Acum, J : int;
+  {
+    Acum = 1;
+    J = 2;
+    while (J < K + 1) do [
+      Acum = Acum * J;
+      J = J + 1;
+    ];
+    return Acum;
+  }
+];
+
+merm ------------------------------------------------------------
+merm Version 3: factorial en una funcion recursiva
+merm ------------------------------------------------------------
+int FactRecursivo(K : int) [
+  {
+    if (K < 2) [
+      return 1;
+    ];
+    return K * FactRecursivo(K - 1);
+  }
+];
+
+main {
+  print("Factorial de: ");
+  read(N);
+
+  merm Version 1: factorial calculado directo en main
+  R = 1;
+  I = 2;
+  while (I < N + 1) do [
+    R = R * I;
+    I = I + 1;
+  ];
+
+  print("1) en main: ", R);
+  print("2) funcion ciclica: ", FactCiclico(N));
+  print("3) funcion recursiva: ", FactRecursivo(N));
+}
+end

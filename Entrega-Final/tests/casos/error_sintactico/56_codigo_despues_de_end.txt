@@ -1,0 +1,5 @@
+merm Nada puede ir despues de end
+program P;
+main { }
+end
+A = 1;

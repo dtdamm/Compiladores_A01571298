@@ -1,0 +1,11 @@
+merm Argumentos con coma colgando
+program P;
+void F(A: int, B: int) [
+    {
+    }
+];
+var A, B, C: int;
+main {
+    F(A,);
+}
+end

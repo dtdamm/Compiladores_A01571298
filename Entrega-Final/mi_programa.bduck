@@ -1,0 +1,7 @@
+ program Hola;
+   var A: int;
+   main {
+       A = 2 + 3 * 4;
+       print("Resultado:", A);
+   }
+   end

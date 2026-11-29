@@ -1,0 +1,7 @@
+merm No existe ==, se lee como dos ASSIGN
+program P;
+var A, B, C: int;
+main {
+    if (A == B) A = 1; ;
+}
+end

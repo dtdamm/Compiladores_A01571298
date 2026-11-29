@@ -1,0 +1,7 @@
+merm Un bloque [ ] suelto no lleva ;
+program P;
+var A, B, C: int;
+main {
+    [ A = 1; ];
+}
+end

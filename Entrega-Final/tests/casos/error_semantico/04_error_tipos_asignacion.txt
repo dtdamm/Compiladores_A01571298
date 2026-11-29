@@ -1,0 +1,12 @@
+program ErrorTiposAsignacion;
+merm Error esperado (linea 10): Operacion invalida: int = float.
+merm int / int da float en el cubo semantico, y un float no cabe en un int.
+var A, B, Prom : int;
+
+main {
+  A = 7;
+  B = 2;
+  merm La division regresa float; Prom es int
+  Prom = A / B;
+}
+end

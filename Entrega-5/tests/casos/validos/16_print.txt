@@ -1,0 +1,13 @@
+merm Print con strings, string vacio, expresiones, llamadas y listas mezcladas
+program P;
+var A, B: int;
+int F(X: int) [ { return X; } ];
+main {
+    print("hola");
+    print("");
+    print(A);
+    print("A vale", A, "y B + 1 es", B + 1);
+    print(A > B);
+    print(F(A), 3.5, "fin");
+}
+end

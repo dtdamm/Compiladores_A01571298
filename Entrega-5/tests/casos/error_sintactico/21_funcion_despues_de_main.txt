@@ -1,0 +1,5 @@
+merm Funciones van antes de main
+program P;
+main { }
+void F() [ { } ];
+end

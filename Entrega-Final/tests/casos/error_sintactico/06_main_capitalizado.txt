@@ -1,0 +1,4 @@
+merm Main es ID, no MAIN
+program P;
+Main { }
+end

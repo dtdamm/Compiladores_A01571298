@@ -1,0 +1,4 @@
+merm Falta main antes del Body
+program P;
+{ }
+end

@@ -1,0 +1,7 @@
+merm Los strings no pueden cruzar lineas
+program P;
+main {
+    print("hola
+    mundo");
+}
+end

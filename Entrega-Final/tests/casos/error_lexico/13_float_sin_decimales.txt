@@ -1,0 +1,7 @@
+merm 5. se lee CTE_INT y luego un punto suelto
+program P;
+var D: float;
+main {
+    D = 5.;
+}
+end

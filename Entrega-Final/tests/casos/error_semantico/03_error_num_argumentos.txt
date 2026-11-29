@@ -1,0 +1,16 @@
+program ErrorNumArgumentos;
+merm Error esperado (linea 14): La funcion 'Suma' espera 2 argumentos y recibio 1.
+var R : int;
+
+int Suma(A : int, B : int) [
+  {
+    return A + B;
+  }
+];
+
+main {
+  R = Suma(1, 2);
+  print(R);
+  R = Suma(5);
+}
+end

@@ -1,0 +1,14 @@
+merm Varias funciones, distintos tipos de retorno y params mixtos
+program P;
+var X: float;
+void F1() [ { } ];
+float F2(X: float) [ { return X * 2.0; } ];
+int F3(A: int, B: float, C: int) [
+    var T: float;
+    { return A; }
+];
+main {
+    F1();
+    X = F2(1.5);
+}
+end

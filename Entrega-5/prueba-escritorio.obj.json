@@ -1,0 +1,314 @@
+{
+  "cuadruplos": [
+    [
+      "GOTO",
+      null,
+      null,
+      15
+    ],
+    [
+      ">",
+      3000,
+      3001,
+      5000
+    ],
+    [
+      "GOTOF",
+      5000,
+      null,
+      5
+    ],
+    [
+      "RETURN",
+      null,
+      null,
+      3000
+    ],
+    [
+      "GOTO",
+      null,
+      null,
+      6
+    ],
+    [
+      "RETURN",
+      null,
+      null,
+      3001
+    ],
+    [
+      "ENDFUNC",
+      null,
+      null,
+      null
+    ],
+    [
+      "=",
+      7000,
+      null,
+      3001
+    ],
+    [
+      "<",
+      3001,
+      3000,
+      5000
+    ],
+    [
+      "GOTOF",
+      5000,
+      null,
+      14
+    ],
+    [
+      "PRINT",
+      null,
+      null,
+      4000
+    ],
+    [
+      "+",
+      3001,
+      7001,
+      5001
+    ],
+    [
+      "=",
+      5001,
+      null,
+      3001
+    ],
+    [
+      "GOTO",
+      null,
+      null,
+      8
+    ],
+    [
+      "ENDFUNC",
+      null,
+      null,
+      null
+    ],
+    [
+      "=",
+      7002,
+      null,
+      1000
+    ],
+    [
+      "=",
+      7003,
+      null,
+      1001
+    ],
+    [
+      "=",
+      8000,
+      null,
+      2000
+    ],
+    [
+      "ERA",
+      null,
+      null,
+      "Mayor"
+    ],
+    [
+      "PARAM",
+      1000,
+      null,
+      1
+    ],
+    [
+      "PARAM",
+      1001,
+      null,
+      2
+    ],
+    [
+      "GOSUB",
+      "Mayor",
+      null,
+      1
+    ],
+    [
+      "=",
+      1002,
+      null,
+      5000
+    ],
+    [
+      "-",
+      5000,
+      7004,
+      5001
+    ],
+    [
+      "=",
+      5001,
+      null,
+      1000
+    ],
+    [
+      "ERA",
+      null,
+      null,
+      "Muestra"
+    ],
+    [
+      "PARAM",
+      1000,
+      null,
+      1
+    ],
+    [
+      "PARAM",
+      2000,
+      null,
+      2
+    ],
+    [
+      "GOSUB",
+      "Muestra",
+      null,
+      7
+    ],
+    [
+      "ERA",
+      null,
+      null,
+      "Muestra"
+    ],
+    [
+      "ERA",
+      null,
+      null,
+      "Mayor"
+    ],
+    [
+      "PARAM",
+      1000,
+      null,
+      1
+    ],
+    [
+      "PARAM",
+      7005,
+      null,
+      2
+    ],
+    [
+      "GOSUB",
+      "Mayor",
+      null,
+      1
+    ],
+    [
+      "=",
+      1002,
+      null,
+      5002
+    ],
+    [
+      "PARAM",
+      5002,
+      null,
+      1
+    ],
+    [
+      "+",
+      2000,
+      7001,
+      6000
+    ],
+    [
+      "PARAM",
+      6000,
+      null,
+      2
+    ],
+    [
+      "GOSUB",
+      "Muestra",
+      null,
+      7
+    ],
+    [
+      "END",
+      null,
+      null,
+      null
+    ]
+  ],
+  "constantes": [
+    [
+      7000,
+      0
+    ],
+    [
+      7001,
+      1
+    ],
+    [
+      7002,
+      3
+    ],
+    [
+      7003,
+      7
+    ],
+    [
+      8000,
+      2.5
+    ],
+    [
+      7004,
+      4
+    ],
+    [
+      7005,
+      2
+    ]
+  ],
+  "globales": {
+    "int": 3,
+    "float": 1
+  },
+  "main": {
+    "local_int": 0,
+    "local_float": 0,
+    "temp_int": 3,
+    "temp_float": 1
+  },
+  "funciones": {
+    "Mayor": {
+      "inicio": 1,
+      "recursos": {
+        "local_int": 2,
+        "local_float": 0,
+        "temp_int": 1,
+        "temp_float": 0
+      },
+      "params": [
+        3000,
+        3001
+      ],
+      "retorno": 1002
+    },
+    "Muestra": {
+      "inicio": 7,
+      "recursos": {
+        "local_int": 2,
+        "local_float": 1,
+        "temp_int": 2,
+        "temp_float": 0
+      },
+      "params": [
+        3000,
+        4000
+      ],
+      "retorno": null
+    }
+  }
+}

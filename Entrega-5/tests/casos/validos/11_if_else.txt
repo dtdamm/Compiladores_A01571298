@@ -1,0 +1,7 @@
+merm If con else, statements simples
+program P;
+var A: int;
+main {
+    if (A > 0) A = 1; else A = 2; ;
+}
+end

@@ -1,0 +1,7 @@
+merm Bloques anidados usan [ ], no { }
+program P;
+var A, B, C: int;
+main {
+    { A = 1; }
+}
+end

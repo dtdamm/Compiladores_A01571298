@@ -1,0 +1,7 @@
+merm .5 empieza con punto suelto
+program P;
+var D: float;
+main {
+    D = .5;
+}
+end

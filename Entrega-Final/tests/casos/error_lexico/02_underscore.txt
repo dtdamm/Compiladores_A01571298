@@ -1,0 +1,5 @@
+merm Underscore no esta en el alfabeto de IDs (truena en _)
+program P;
+var Mi_Var: int;
+main { }
+end

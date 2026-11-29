@@ -1,0 +1,7 @@
+merm Operador sin operando derecho
+program P;
+var A, B, C: int;
+main {
+    A = B +;
+}
+end

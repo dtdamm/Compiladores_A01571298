@@ -1,0 +1,285 @@
+merm salida: --- 1. if sin else ---
+merm salida: 1a ok: X > 3
+merm salida: --- 2. if con else ---
+merm salida: 2 ok: entro al else
+merm salida: --- 3. if anidados (3 niveles) ---
+merm salida: 3 ok: llego al tercer nivel
+merm salida: --- 4. while con acumulador ---
+merm salida: 4 suma 0..4 (esperado 10):
+merm salida: 10
+merm salida: --- 5. while que nunca entra ---
+merm salida: 5 ok
+merm salida: --- 6. while anidados ---
+merm salida: 6 iteraciones 3x4 (esperado 12):
+merm salida: 12
+merm salida: --- 7. if dentro de while ---
+merm salida: 7 tres de 10 + tres de 1 (esperado 33):
+merm salida: 33
+merm salida: --- 8. bloques anidados ---
+merm salida: 8 ok: tercer bloque
+merm salida: --- 9. expresiones ---
+merm salida: 9a (2+3)*4 - 6/4 (esperado 18.5):
+merm salida: 18.5
+merm salida: 9b -X + 2 (esperado -3):
+merm salida: -3
+merm salida: 9c 2 + 3*4 (esperado 14):
+merm salida: 14
+merm salida: 9d (2+3)*4 (esperado 20):
+merm salida: 20
+merm salida: --- 10. parametro oculta a la global ---
+merm salida: 10a Doble(7) (esperado 14):
+merm salida: 14
+merm salida: 10b X global intacta (esperado 5):
+merm salida: 5
+merm salida: --- 11. local oculta a la global ---
+merm salida: 11a Suma(30,12) (esperado 42):
+merm salida: 42
+merm salida: 11b X global intacta (esperado 5):
+merm salida: 5
+merm salida: --- 12. llamadas anidadas como argumentos ---
+merm salida: 12 Suma(Doble(2), Suma(3, Doble(1))) (esperado 9):
+merm salida: 9
+merm salida: --- 13. llamada a mitad de una expresion ---
+merm salida: 13 X*2 + Doble(3)*X (esperado 40):
+merm salida: 40
+merm salida: --- 14. misma funcion dos veces en una expresion ---
+merm salida: 14 Doble(10) - Doble(3) (esperado 14):
+merm salida: 14
+merm salida: --- 15. cadena de contextos Nivel1 -> Nivel2 -> Nivel3 ---
+merm salida: Nivel2: Loc tras llamar a Nivel3 (esperado 20):
+merm salida: 20
+merm salida: Nivel1: Loc tras llamar a Nivel2 (esperado 1):
+merm salida: 1
+merm salida: 15 Nivel1(1) (esperado 141):
+merm salida: 141
+merm salida: --- 16. funcion modifica global / local con mismo nombre ---
+merm salida: 16a Cont tras 3 IncCont (esperado 3):
+merm salida: 3
+merm salida: 16b I global no la toco Interna (esperado 3):
+merm salida: 3
+merm salida: --- 17. recursion void (esperado 3 2 1 1 2 3) ---
+merm salida: 3
+merm salida: 2
+merm salida: 1
+merm salida: 1
+merm salida: 2
+merm salida: 3
+merm salida: --- fin ---
+program FlujoContextos;
+var X, Y, I, J, Cont : int;
+    F : float;
+
+merm ============================================================
+merm Funciones de apoyo
+merm ============================================================
+
+merm El parametro X oculta a la global X
+int Doble(X : int) [
+  {
+    return X * 2;
+  }
+];
+
+merm Local X con el mismo nombre que la global
+int Suma(A : int, B : int) [
+  var X : int;
+  {
+    X = A + B;
+    return X;
+  }
+];
+
+merm Cadena Nivel1 -> Nivel2 -> Nivel3: cada una tiene su propia Loc.
+merm Al regresar, la Loc de quien llamo debe seguir intacta.
+int Nivel3(X : int) [
+  var Loc : int;
+  {
+    Loc = X + 100;
+    return Loc;
+  }
+];
+
+int Nivel2(X : int) [
+  var Loc, R : int;
+  {
+    Loc = X * 10;
+    R = Nivel3(Loc);
+    print("   Nivel2: Loc tras llamar a Nivel3 (esperado 20): ", Loc);
+    return Loc + R;
+  }
+];
+
+int Nivel1(X : int) [
+  var Loc, R : int;
+  {
+    Loc = X;
+    R = Nivel2(Loc + 1);
+    print("   Nivel1: Loc tras llamar a Nivel2 (esperado 1): ", Loc);
+    return Loc + R;
+  }
+];
+
+merm Modifica una global desde una funcion void
+void IncCont() [
+  {
+    Cont = Cont + 1;
+  }
+];
+
+merm Local I con el mismo nombre que el contador global del ciclo
+void Interna() [
+  var I : int;
+  {
+    I = 99;
+  }
+];
+
+merm Recursion void: K se imprime al bajar y al subir
+void Cuenta(K : int) [
+  {
+    if (K > 0) [
+      print(K);
+      Cuenta(K - 1);
+      print(K);
+    ];
+  }
+];
+
+main {
+  merm ==========================================================
+  merm CONTROL DE FLUJO
+  merm ==========================================================
+  X = 5;
+
+  print("--- 1. if sin else ---");
+  if (X > 3) [
+    print("1a ok: X > 3");
+  ];
+  if (X < 3) [
+    print("1b ERROR: no debia entrar");
+  ];
+
+  print("--- 2. if con else ---");
+  if (X != 5) [
+    print("2 ERROR: no debia entrar al if");
+  ] else [
+    print("2 ok: entro al else");
+  ];
+
+  print("--- 3. if anidados (3 niveles) ---");
+  if (X > 0) [
+    if (X > 10) [
+      print("3 ERROR: rama X > 10");
+    ] else [
+      if (X != 5) [
+        print("3 ERROR: rama X != 5");
+      ] else [
+        print("3 ok: llego al tercer nivel");
+      ];
+    ];
+  ];
+
+  print("--- 4. while con acumulador ---");
+  I = 0;
+  Y = 0;
+  while (I < 5) do [
+    Y = Y + I;
+    I = I + 1;
+  ];
+  print("4 suma 0..4 (esperado 10): ", Y);
+
+  print("--- 5. while que nunca entra ---");
+  while (I < 0) do [
+    print("5 ERROR: no debia entrar");
+  ];
+  print("5 ok");
+
+  print("--- 6. while anidados ---");
+  I = 0;
+  Cont = 0;
+  while (I < 3) do [
+    J = 0;
+    while (J < 4) do [
+      Cont = Cont + 1;
+      J = J + 1;
+    ];
+    I = I + 1;
+  ];
+  print("6 iteraciones 3x4 (esperado 12): ", Cont);
+
+  print("--- 7. if dentro de while ---");
+  I = 0;
+  Cont = 0;
+  while (I < 6) do [
+    if (I > 2) [
+      Cont = Cont + 1;
+    ] else [
+      Cont = Cont + 10;
+    ];
+    I = I + 1;
+  ];
+  print("7 tres de 10 + tres de 1 (esperado 33): ", Cont);
+
+  print("--- 8. bloques anidados ---");
+  [
+    [
+      [
+        print("8 ok: tercer bloque");
+      ]
+    ]
+  ]
+
+  print("--- 9. expresiones ---");
+  F = (2 + 3) * 4 - 6 / 4;
+  print("9a (2+3)*4 - 6/4 (esperado 18.5): ", F);
+  Y = -X + 2;
+  print("9b -X + 2 (esperado -3): ", Y);
+  Y = 2 + 3 * 4;
+  print("9c 2 + 3*4 (esperado 14): ", Y);
+  Y = (2 + 3) * 4;
+  print("9d (2+3)*4 (esperado 20): ", Y);
+
+  merm ==========================================================
+  merm CONTEXTOS
+  merm ==========================================================
+  print("--- 10. parametro oculta a la global ---");
+  print("10a Doble(7) (esperado 14): ", Doble(7));
+  print("10b X global intacta (esperado 5): ", X);
+
+  print("--- 11. local oculta a la global ---");
+  Y = Suma(30, 12);
+  print("11a Suma(30,12) (esperado 42): ", Y);
+  print("11b X global intacta (esperado 5): ", X);
+
+  print("--- 12. llamadas anidadas como argumentos ---");
+  print("12 Suma(Doble(2), Suma(3, Doble(1))) (esperado 9): ", Suma(Doble(2), Suma(3, Doble(1))));
+
+  print("--- 13. llamada a mitad de una expresion ---");
+  Y = X * 2 + Doble(3) * X;
+  print("13 X*2 + Doble(3)*X (esperado 40): ", Y);
+
+  print("--- 14. misma funcion dos veces en una expresion ---");
+  Y = Doble(10) - Doble(3);
+  print("14 Doble(10) - Doble(3) (esperado 14): ", Y);
+
+  print("--- 15. cadena de contextos Nivel1 -> Nivel2 -> Nivel3 ---");
+  Y = Nivel1(1);
+  print("15 Nivel1(1) (esperado 141): ", Y);
+
+  print("--- 16. funcion modifica global / local con mismo nombre ---");
+  I = 0;
+  Cont = 0;
+  while (I < 3) do [
+    IncCont();
+    Interna();
+    I = I + 1;
+  ];
+  print("16a Cont tras 3 IncCont (esperado 3): ", Cont);
+  print("16b I global no la toco Interna (esperado 3): ", I);
+
+  print("--- 17. recursion void (esperado 3 2 1 1 2 3) ---");
+  Cuenta(3);
+
+  print("--- fin ---");
+}
+end

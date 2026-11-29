@@ -1,0 +1,5 @@
+merm Funcion sin tipo de retorno
+program P;
+F() [ { } ];
+main { }
+end

@@ -1,0 +1,7 @@
+merm Read solo acepta un ID
+program P;
+var A, B, C: int;
+main {
+    read(A + 1);
+}
+end

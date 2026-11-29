@@ -1,0 +1,5 @@
+merm Params con coma colgando
+program P;
+void F(A: int,) [ { } ];
+main { }
+end

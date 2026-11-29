@@ -1,0 +1,11 @@
+merm Llamada como statement sin ;
+program P;
+void F(A: int, B: int) [
+    {
+    }
+];
+var A, B, C: int;
+main {
+    F()
+}
+end

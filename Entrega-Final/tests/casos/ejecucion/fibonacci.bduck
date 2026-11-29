@@ -1,0 +1,66 @@
+merm entrada: 10
+merm salida: Fibonacci de:
+merm salida: 1) en main:
+merm salida: 55
+merm salida: 2) funcion ciclica:
+merm salida: 55
+merm salida: 3) funcion recursiva:
+merm salida: 55
+program Fibonacci;
+var N, I, A, B, T : int;
+
+merm Convencion: Fib(0) = 0, Fib(1) = 1, Fib(n) = Fib(n-1) + Fib(n-2)
+
+merm ------------------------------------------------------------
+merm Version 2: fibonacci en una funcion ciclica
+merm ------------------------------------------------------------
+int FibCiclico(K : int) [
+  var Ant, Act, Sig, J : int;
+  {
+    Ant = 0;
+    Act = 1;
+    J = 0;
+    while (J < K) do [
+      Sig = Ant + Act;
+      Ant = Act;
+      Act = Sig;
+      J = J + 1;
+    ];
+    return Ant;
+  }
+];
+
+merm ------------------------------------------------------------
+merm Version 3: fibonacci en una funcion recursiva (dos llamadas
+merm en la misma expresion: el retorno de la primera se copia a un
+merm temporal antes de hacer la segunda)
+merm ------------------------------------------------------------
+int FibRecursivo(K : int) [
+  {
+    if (K < 2) [
+      return K;
+    ];
+    return FibRecursivo(K - 1) + FibRecursivo(K - 2);
+  }
+];
+
+main {
+  print("Fibonacci de: ");
+  read(N);
+
+  merm Version 1: fibonacci calculado directo en main
+  A = 0;
+  B = 1;
+  I = 0;
+  while (I < N) do [
+    T = A + B;
+    A = B;
+    B = T;
+    I = I + 1;
+  ];
+
+  print("1) en main: ", A);
+  print("2) funcion ciclica: ", FibCiclico(N));
+  print("3) funcion recursiva: ", FibRecursivo(N));
+}
+end

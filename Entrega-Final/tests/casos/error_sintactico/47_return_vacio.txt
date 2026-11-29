@@ -1,0 +1,7 @@
+merm Return requiere expresion
+program P;
+var A, B, C: int;
+main {
+    return;
+}
+end

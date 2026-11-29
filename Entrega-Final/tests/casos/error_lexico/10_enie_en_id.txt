@@ -1,0 +1,5 @@
+merm La enie no es letra valida para IDs
+program P;
+var Año: int;
+main { }
+end

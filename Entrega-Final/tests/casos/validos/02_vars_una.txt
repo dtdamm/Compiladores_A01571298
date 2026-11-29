@@ -1,0 +1,5 @@
+merm Una sola variable global
+program P;
+var A: int;
+main { }
+end

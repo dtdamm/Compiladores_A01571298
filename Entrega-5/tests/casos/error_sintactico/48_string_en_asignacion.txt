@@ -1,0 +1,7 @@
+merm Los strings solo van en print
+program P;
+var A, B, C: int;
+main {
+    A = "hola";
+}
+end

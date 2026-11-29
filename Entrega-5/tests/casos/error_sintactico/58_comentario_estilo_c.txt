@@ -1,0 +1,5 @@
+merm // se lee como DIV DIV y el parser truena antes de que el lexer vea hola
+program P;
+// hola
+main { }
+end
