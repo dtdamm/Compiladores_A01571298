@@ -38,14 +38,6 @@ pip install -r requirements.txt
 
    Se imprime la salida del programa y se genera `mi_programa.obj.json` con el código objeto.
 
-3. Para ver todo lo que pasa por dentro (tokens, tablas, cuádruplos, código objeto y ejecución paso a paso):
-
-   ```bash
-   python traza.py mi_programa.bduck
-   python traza.py mi_programa.bduck --paso                  # pausa en cada cuádruplo
-   python traza.py mi_programa.bduck --sin-color > traza.txt # guardar en un archivo
-   ```
-
 Si tu programa usa `read`, escribe el valor en la terminal y presiona Enter, o pásalo desde el comando:
 
 ```bash
@@ -89,5 +81,4 @@ merm cuad: ("+", "A", "B", "t1")
 | `obj.py` | Arma y escribe el código objeto |
 | `virt_machine.py` | Máquina virtual y memoria de ejecución |
 | `main.py` | Compila y ejecuta un programa |
-| `traza.py` | Prueba de escritorio de todas las etapas |
 | `tests/` | Pruebas con pytest |
