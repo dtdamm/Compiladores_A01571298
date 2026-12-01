@@ -57,6 +57,12 @@ echo 5 | python main.py mi_programa.bduck
 python -m pytest tests/ -v
 ```
 
+## Correr Fibonacci
+```bash
+echo 4 | python main.py tests/casos/ejecucion/fibonacci.bduck
+```
+
+
 | Carpeta | Qué verifica |
 |---|---|
 | `tests/casos/validos/` | Programas que deben compilar sin errores |
@@ -84,4 +90,5 @@ merm cuad: ("+", "A", "B", "t1")
 | `tests/` | Pruebas con pytest |
 
 ## Link al Repo
+
 https://github.com/dtdamm/Compiladores_A01571298
